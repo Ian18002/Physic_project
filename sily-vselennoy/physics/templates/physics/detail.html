@@ -1,4 +1,5 @@
 {% extends "physics/base.html" %}
+{% load latex %}
 
 {% block title %}{{ force.title }} — Силы Вселенной{% endblock %}
 {% block body_class %}inner-page detail-page{% endblock %}
@@ -16,16 +17,16 @@
         <header class="lesson-hero" data-reveal>
             <p class="eyebrow">{{ force.category.name }}</p>
             <h1 class="page-title">{{ force.title }}</h1>
-            <p class="page-lead">{{ force.definition|truncatewords:48 }}</p>
+            <p class="page-lead">{{ force.definition|latex|truncatewords:48 }}</p>
         </header>
 
         <div class="lesson-layout">
             <div class="lesson-body">
                 <section class="lesson-section" data-reveal>
                     <p class="section-label">01 · Определение</p>
-                    <div class="prose">{{ force.definition|linebreaks }}</div>
+                    <div class="prose">{{ force.definition|latex|linebreaks }}</div>
                     {% if force.explanation %}
-                    <div class="prose">{{ force.explanation|linebreaks }}</div>
+                    <div class="prose">{{ force.explanation|latex|linebreaks }}</div>
                     {% endif %}
                 </section>
 
@@ -33,7 +34,7 @@
                 <section class="lesson-section" data-reveal>
                     <p class="section-label">02 · Применение</p>
                     <h2 class="display lesson-heading">Где это встречается в жизни</h2>
-                    <div class="prose">{{ force.applications|linebreaks }}</div>
+                    <div class="prose">{{ force.applications|latex|linebreaks }}</div>
                 </section>
                 {% endif %}
 
@@ -46,7 +47,7 @@
                         <article class="example-card">
                             <span class="example-card__index">{{ forloop.counter|stringformat:"02d" }}</span>
                             <h3>{{ example.title }}</h3>
-                            <div class="prose">{{ example.description|linebreaks }}</div>
+                            <div class="prose">{{ example.description|latex|linebreaks }}</div>
                         </article>
                         {% endfor %}
                     </div>
@@ -64,7 +65,7 @@
                             <div class="problem__content">
                                 <h3>{{ problem.title }}</h3>
                                 <div class="prose">
-                                    <p><strong>Условие.</strong> {{ problem.condition|linebreaksbr }}</p>
+                                    <p><strong>Условие.</strong> {{ problem.condition|latex|linebreaksbr }}</p>
                                 </div>
                                 {% if problem.solution or problem.answer %}
                                 <details class="problem__details">
@@ -74,10 +75,10 @@
                                     </summary>
                                     <div class="problem__solution">
                                         {% if problem.solution %}
-                                        <div class="prose">{{ problem.solution|linebreaks }}</div>
+                                        <div class="prose">{{ problem.solution|latex|linebreaks }}</div>
                                         {% endif %}
                                         {% if problem.answer %}
-                                        <p class="problem__answer"><span>Ответ</span> {{ problem.answer }}</p>
+                                        <p class="problem__answer"><span>Ответ</span> {{ problem.answer|latex }}</p>
                                         {% endif %}
                                     </div>
                                 </details>
@@ -92,7 +93,7 @@
                 {% if force.interesting_fact %}
                 <section class="fact-card" data-reveal>
                     <p class="eyebrow">Интересный факт</p>
-                    <div class="prose">{{ force.interesting_fact|linebreaks }}</div>
+                    <div class="prose">{{ force.interesting_fact|latex|linebreaks }}</div>
                 </section>
                 {% endif %}
 
@@ -105,9 +106,9 @@
                 {% if force.formula %}
                 <div class="formula-card" data-reveal>
                     <p class="eyebrow">Формула</p>
-                    <p class="formula-card__formula">{{ force.formula }}</p>
+                    <p class="formula-card__formula">{{ force.formula|latex }}</p>
                     {% if force.formula_explanation %}
-                    <div class="formula-card__note">{{ force.formula_explanation|linebreaks }}</div>
+                    <div class="formula-card__note">{{ force.formula_explanation|latex|linebreaks }}</div>
                     {% endif %}
                 </div>
                 {% endif %}

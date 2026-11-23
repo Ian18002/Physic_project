@@ -1,4 +1,5 @@
 {% extends "physics/base.html" %}
+{% load latex %}
 
 {% block title %}Каталог сил и законов — Силы Вселенной{% endblock %}
 {% block body_class %}inner-page catalog-page{% endblock %}
@@ -72,7 +73,7 @@
                 <span class="object-card__index">{{ forloop.counter|stringformat:"02d" }}</span>
                 <span class="object-card__object" aria-hidden="true"><span></span></span>
                 {% if force.formula %}
-                <span class="object-card__formula">{{ force.formula|truncatechars:24 }}</span>
+                <span class="object-card__formula">{{ force.formula|latex|truncatechars:24 }}</span>
                 {% endif %}
             </div>
             <div class="object-card__caption">
@@ -89,7 +90,7 @@
         <h2 class="display">В библиотеке пока нет подходящих материалов</h2>
         <p>
             Попробуйте изменить запрос или выбрать другой раздел.
-            Новые темы появляются здесь сразу после публикации в кабинете учителя.
+            Новые темы появляются здесь сразу после сохранения в кабинете учителя.
         </p>
         <a class="underlined-link" href="{% url 'physics:catalog' %}">Сбросить фильтры</a>
     </div>

@@ -1,5 +1,5 @@
 {% extends "physics/base.html" %}
-{% load static %}
+{% load static latex %}
 
 {% block title %}Силы Вселенной — физика, которую можно увидеть{% endblock %}
 {% block body_class %}home-page{% endblock %}
@@ -118,7 +118,7 @@
                     <span class="object-card__index">{{ forloop.counter|stringformat:"02d" }}</span>
                     <span class="object-card__object" aria-hidden="true"><span></span></span>
                     {% if force.formula %}
-                    <span class="object-card__formula">{{ force.formula|truncatechars:24 }}</span>
+                    <span class="object-card__formula">{{ force.formula|latex|truncatechars:24 }}</span>
                     {% endif %}
                 </div>
                 <div class="object-card__caption">

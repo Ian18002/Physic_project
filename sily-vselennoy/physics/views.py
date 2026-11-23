@@ -4,12 +4,8 @@ from .models import Category, Force
 
 
 def home(request):
-    forces = Force.objects.filter(published=True)[:6]
-    categories = (
-        Category.objects.filter(forces__published=True)
-        .distinct()
-        .order_by("name")
-    )
+    forces = Force.objects.select_related("category")
+    categories = Category.objects.order_by("name")
     return render(
         request,
         "physics/home.html",
@@ -21,12 +17,8 @@ def home(request):
 
 
 def catalog(request):
-    forces = Force.objects.filter(published=True).select_related("category")
-    categories = (
-        Category.objects.filter(forces__published=True)
-        .distinct()
-        .order_by("name")
-    )
+    forces = Force.objects.select_related("category")
+    categories = Category.objects.order_by("name")
 
     query = request.GET.get("q", "").strip()
     category_slug = request.GET.get("category", "")
@@ -55,7 +47,7 @@ def catalog(request):
 
 def force_detail(request, slug):
     force = get_object_or_404(
-        Force.objects.filter(published=True).select_related("category"),
+        Force.objects.select_related("category"),
         slug=slug,
     )
     examples = force.examples.all()
