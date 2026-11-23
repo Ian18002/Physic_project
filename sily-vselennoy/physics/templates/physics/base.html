@@ -12,6 +12,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Marcellus&family=Playfair+Display:ital,wght@1,400&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'physics/css/style.css' %}">
     <script>document.documentElement.classList.add("js");</script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["\\(", "\\)"]],
+                displayMath: [["\\[", "\\]"]],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
     {% block extra_head %}{% endblock %}
 </head>
 <body id="top" class="{% block body_class %}{% endblock %}">
