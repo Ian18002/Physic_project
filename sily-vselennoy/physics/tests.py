@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
@@ -143,6 +144,87 @@ class PhysicsPagesTests(TestCase):
         )
         self.assertContains(response, '"$", "$"')
         self.assertContains(response, '"$$", "$$"')
+
+    def _detail_with_scene(self, position, code='<iframe title="test-scene"></iframe>'):
+        self.force.interactive_code = code
+        self.force.scene_position = position
+        self.force.save(update_fields=("interactive_code", "scene_position"))
+        return self.client.get(
+            reverse("physics:detail", args=[self.force.slug])
+        ).content.decode()
+
+    def test_interactive_scene_position_defaults_to_after_formula(self):
+        self.assertEqual(
+            Force._meta.get_field("scene_position").default,
+            Force.ScenePosition.AFTER_FORMULA,
+        )
+
+    def test_interactive_scene_after_definition(self):
+        html = self._detail_with_scene(Force.ScenePosition.AFTER_DEFINITION)
+
+        self.assertEqual(html.count('data-scene-position="after_definition"'), 1)
+        self.assertEqual(html.count('<iframe title="test-scene"></iframe>'), 1)
+        self.assertLess(html.index("test-scene"), html.index("02 · Применение"))
+
+    def test_interactive_scene_after_formula(self):
+        html = self._detail_with_scene(Force.ScenePosition.AFTER_FORMULA)
+
+        self.assertEqual(html.count('data-scene-position="after_formula"'), 1)
+        self.assertEqual(html.count('<iframe title="test-scene"></iframe>'), 1)
+        self.assertGreater(html.index("test-scene"), html.index("formula-card__formula"))
+        self.assertLess(html.index("test-scene"), html.index("meta-card"))
+
+    def test_interactive_scene_after_tasks(self):
+        html = self._detail_with_scene(Force.ScenePosition.AFTER_TASKS)
+
+        self.assertEqual(html.count('data-scene-position="after_tasks"'), 1)
+        self.assertEqual(html.count('<iframe title="test-scene"></iframe>'), 1)
+        self.assertGreater(html.index("test-scene"), html.index("Задачи с решениями"))
+        self.assertLess(html.index("test-scene"), html.index("Интересный факт"))
+
+    def test_interactive_scene_at_bottom(self):
+        html = self._detail_with_scene(Force.ScenePosition.BOTTOM)
+
+        self.assertEqual(html.count('data-scene-position="bottom"'), 1)
+        self.assertEqual(html.count('<iframe title="test-scene"></iframe>'), 1)
+        self.assertGreater(html.index("test-scene"), html.index("Вернуться в каталог"))
+        self.assertLess(html.index("test-scene"), html.rindex("</article>"))
+
+    def test_interactive_scene_is_hidden_without_code(self):
+        response = self.client.get(
+            reverse("physics:detail", args=[self.force.slug])
+        )
+
+        self.assertNotContains(response, 'class="interactive-scene"')
+
+
+class ForceAdminTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = get_user_model().objects.create_superuser(
+            username="teacher",
+            email="teacher@example.com",
+            password="test-password",
+        )
+        cls.category = Category.objects.create(name="Механика")
+        cls.force = Force.objects.create(
+            category=cls.category,
+            title="Сила трения",
+            definition="Сила, возникающая при соприкосновении поверхностей.",
+        )
+
+    def test_force_change_form_has_scene_fields(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get(
+            reverse("admin:physics_force_change", args=[self.force.pk])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="interactive_code"')
+        self.assertContains(response, 'name="scene_position"')
+        self.assertContains(response, "После определения")
+        self.assertContains(response, "В конце страницы")
 
 
 class LatexFilterTests(SimpleTestCase):

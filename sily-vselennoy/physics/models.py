@@ -31,6 +31,12 @@ class Category(models.Model):
 class Force(models.Model):
     """Физическая сила, закон или тема."""
 
+    class ScenePosition(models.TextChoices):
+        AFTER_DEFINITION = "after_definition", "После определения"
+        AFTER_FORMULA = "after_formula", "После формулы"
+        AFTER_TASKS = "after_tasks", "После задач и примеров"
+        BOTTOM = "bottom", "В конце страницы"
+
     category = models.ForeignKey(
         Category,
         on_delete=models.PROTECT,
@@ -51,6 +57,17 @@ class Force(models.Model):
     formula_explanation = models.TextField("Расшифровка формулы", blank=True)
     applications = models.TextField("Применение в жизни", blank=True)
     interesting_fact = models.TextField("Интересный факт", blank=True)
+    interactive_code = models.TextField(
+        "HTML-код интерактивной сцены",
+        blank=True,
+        help_text="Вставьте готовый HTML-код сцены, например тег iframe.",
+    )
+    scene_position = models.CharField(
+        "Где показывать интерактивную сцену",
+        max_length=20,
+        choices=ScenePosition.choices,
+        default=ScenePosition.AFTER_FORMULA,
+    )
     published = models.BooleanField("Опубликовано", default=True)
     created_at = models.DateTimeField("Создано", auto_now_add=True)
     updated_at = models.DateTimeField("Обновлено", auto_now=True)

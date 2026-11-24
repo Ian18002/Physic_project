@@ -27,6 +27,41 @@ class ForceAdmin(admin.ModelAdmin):
     search_fields = ("title", "definition")
     list_editable = ("published",)
     prepopulated_fields = {"slug": ("title",)}
+    fieldsets = (
+        (
+            None,
+            {
+                "fields": (
+                    "category",
+                    "title",
+                    "slug",
+                    "published",
+                )
+            },
+        ),
+        (
+            "Содержание",
+            {
+                "fields": (
+                    "definition",
+                    "explanation",
+                    "formula",
+                    "formula_explanation",
+                    "applications",
+                    "interesting_fact",
+                )
+            },
+        ),
+        (
+            "Интерактивная сцена",
+            {
+                "fields": (
+                    "interactive_code",
+                    "scene_position",
+                )
+            },
+        ),
+    )
     inlines = [ExampleInline, ProblemInline]
 
 

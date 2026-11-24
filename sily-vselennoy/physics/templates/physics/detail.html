@@ -30,6 +30,10 @@
                     {% endif %}
                 </section>
 
+                {% if force.interactive_code and force.scene_position == "after_definition" %}
+                {% include "physics/includes/interactive_scene.html" %}
+                {% endif %}
+
                 {% if force.applications %}
                 <section class="lesson-section" data-reveal>
                     <p class="section-label">02 · Применение</p>
@@ -90,6 +94,10 @@
                 </section>
                 {% endif %}
 
+                {% if force.interactive_code and force.scene_position == "after_tasks" %}
+                {% include "physics/includes/interactive_scene.html" %}
+                {% endif %}
+
                 {% if force.interesting_fact %}
                 <section class="fact-card" data-reveal>
                     <p class="eyebrow">Интересный факт</p>
@@ -111,6 +119,10 @@
                     <div class="formula-card__note">{{ force.formula_explanation|latex|linebreaks }}</div>
                     {% endif %}
                 </div>
+                {% endif %}
+
+                {% if force.interactive_code and force.scene_position == "after_formula" %}
+                {% include "physics/includes/interactive_scene.html" %}
                 {% endif %}
 
                 <div class="meta-card" data-reveal>
@@ -136,5 +148,9 @@
                 </div>
             </aside>
         </div>
+
+        {% if force.interactive_code and force.scene_position == "bottom" %}
+        {% include "physics/includes/interactive_scene.html" %}
+        {% endif %}
 </article>
 {% endblock %}

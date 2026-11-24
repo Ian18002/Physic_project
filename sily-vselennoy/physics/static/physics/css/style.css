@@ -1433,6 +1433,36 @@ body.home-page .editorial-band {
     margin-top: 10px;
 }
 
+.interactive-scene {
+    margin: 0 0 clamp(32px, 4vw, 52px);
+    padding: clamp(18px, 2.5vw, 28px);
+    background: var(--plinth);
+}
+
+.interactive-scene .eyebrow {
+    margin-bottom: 18px;
+}
+
+.interactive-scene__embed {
+    overflow: hidden;
+    background: var(--stage);
+}
+
+.interactive-scene__embed iframe {
+    display: block;
+    width: 100%;
+    min-height: 380px;
+    border: 0;
+}
+
+.lesson-aside .interactive-scene {
+    margin-bottom: 0;
+}
+
+.lesson > .interactive-scene {
+    margin-top: clamp(44px, 6vw, 72px);
+}
+
 .meta-card {
     padding: 24px 28px 28px;
     border: 1px solid var(--hair);

@@ -1,0 +1,8 @@
+{% if force.interactive_code %}
+<section class="interactive-scene" data-scene-position="{{ force.scene_position }}" aria-label="Интерактивная сцена" data-reveal>
+    <p class="eyebrow">Интерактивная сцена</p>
+    <div class="interactive-scene__embed">
+        {{ force.interactive_code|safe }}
+    </div>
+</section>
+{% endif %}
