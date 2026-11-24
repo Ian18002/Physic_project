@@ -6,6 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Силы Вселенной — интерактивная энциклопедия физики для школьников и учителей.">
     <title>{% block title %}Силы Вселенной{% endblock %}</title>
+    <script>
+        (function () {
+            var media = window.matchMedia("(prefers-color-scheme: dark)");
+
+            function applyTheme() {
+                document.documentElement.dataset.theme = media.matches ? "dark" : "light";
+            }
+
+            applyTheme();
+
+            if (media.addEventListener) {
+                media.addEventListener("change", applyTheme);
+            } else if (media.addListener) {
+                media.addListener(applyTheme);
+            }
+        }());
+    </script>
     <link rel="icon" type="image/svg+xml" href="{% static 'physics/images/favicon.svg' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

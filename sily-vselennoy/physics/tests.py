@@ -163,14 +163,14 @@ class PhysicsPagesTests(TestCase):
         html = self._detail_with_scene(Force.ScenePosition.AFTER_DEFINITION)
 
         self.assertEqual(html.count('data-scene-position="after_definition"'), 1)
-        self.assertEqual(html.count('<iframe title="test-scene"></iframe>'), 1)
+        self.assertEqual(html.count("test-scene"), 1)
         self.assertLess(html.index("test-scene"), html.index("02 · Применение"))
 
     def test_interactive_scene_after_formula(self):
         html = self._detail_with_scene(Force.ScenePosition.AFTER_FORMULA)
 
         self.assertEqual(html.count('data-scene-position="after_formula"'), 1)
-        self.assertEqual(html.count('<iframe title="test-scene"></iframe>'), 1)
+        self.assertEqual(html.count("test-scene"), 1)
         self.assertGreater(html.index("test-scene"), html.index("formula-card__formula"))
         self.assertLess(html.index("test-scene"), html.index("meta-card"))
 
@@ -178,7 +178,7 @@ class PhysicsPagesTests(TestCase):
         html = self._detail_with_scene(Force.ScenePosition.AFTER_TASKS)
 
         self.assertEqual(html.count('data-scene-position="after_tasks"'), 1)
-        self.assertEqual(html.count('<iframe title="test-scene"></iframe>'), 1)
+        self.assertEqual(html.count("test-scene"), 1)
         self.assertGreater(html.index("test-scene"), html.index("Задачи с решениями"))
         self.assertLess(html.index("test-scene"), html.index("Интересный факт"))
 
@@ -186,7 +186,7 @@ class PhysicsPagesTests(TestCase):
         html = self._detail_with_scene(Force.ScenePosition.BOTTOM)
 
         self.assertEqual(html.count('data-scene-position="bottom"'), 1)
-        self.assertEqual(html.count('<iframe title="test-scene"></iframe>'), 1)
+        self.assertEqual(html.count("test-scene"), 1)
         self.assertGreater(html.index("test-scene"), html.index("Вернуться в каталог"))
         self.assertLess(html.index("test-scene"), html.rindex("</article>"))
 
@@ -196,6 +196,14 @@ class PhysicsPagesTests(TestCase):
         )
 
         self.assertNotContains(response, 'class="interactive-scene"')
+
+    def test_interactive_scene_styles_are_isolated_in_iframe(self):
+        code = "<style>body { background: #101214; }</style><p>Сцена</p>"
+        html = self._detail_with_scene(Force.ScenePosition.AFTER_FORMULA, code)
+
+        self.assertIn('class="interactive-scene__frame"', html)
+        self.assertIn("&lt;style&gt;body", html)
+        self.assertNotIn("<style>body", html)
 
 
 class ForceAdminTests(TestCase):

@@ -43,6 +43,39 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     updateHeader();
 
+    document.querySelectorAll(".interactive-scene__frame").forEach(function (frame) {
+        let observer = null;
+
+        function resizeScene() {
+            const sceneDocument = frame.contentDocument;
+
+            if (!sceneDocument || !sceneDocument.documentElement) {
+                return;
+            }
+
+            const height = Math.max(
+                sceneDocument.documentElement.scrollHeight,
+                sceneDocument.body ? sceneDocument.body.scrollHeight : 0
+            );
+
+            if (height > 0) {
+                frame.style.height = height + "px";
+            }
+        }
+
+        function observeScene() {
+            resizeScene();
+
+            if (!observer && "ResizeObserver" in window && frame.contentDocument) {
+                observer = new ResizeObserver(resizeScene);
+                observer.observe(frame.contentDocument.documentElement);
+            }
+        }
+
+        frame.addEventListener("load", observeScene);
+        observeScene();
+    });
+
     const revealItems = document.querySelectorAll("[data-reveal]");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

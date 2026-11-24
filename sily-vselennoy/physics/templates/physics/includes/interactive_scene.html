@@ -2,7 +2,13 @@
 <section class="interactive-scene" data-scene-position="{{ force.scene_position }}" aria-label="Интерактивная сцена" data-reveal>
     <p class="eyebrow">Интерактивная сцена</p>
     <div class="interactive-scene__embed">
-        {{ force.interactive_code|safe }}
+        <iframe
+            class="interactive-scene__frame"
+            title="Интерактивная сцена: {{ force.title }}"
+            loading="lazy"
+            allowfullscreen
+            srcdoc="{{ force.interactive_code|force_escape }}"
+        ></iframe>
     </div>
 </section>
 {% endif %}

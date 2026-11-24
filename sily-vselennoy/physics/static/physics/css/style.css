@@ -2072,3 +2072,168 @@ body.home-page .editorial-band {
         transform: none;
     }
 }
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --graphite: #f8f8fa;
+    --paper: #0e0e10;
+    --plinth: #17171a;
+    --stage: #000000;
+    --footer: #050506;
+    --tokyo: #8fa8ff;
+    --linen: #3a332b;
+    --quiet: #a1a1aa;
+    --ash: #a1a1aa;
+    --mist: #1b1b1f;
+    --frost: #e4e4e7;
+    --slate: #e4e4e7;
+    --silver: #6a6a73;
+    --hair: #2a2a30;
+    --warm-line: #44403a;
+    --shadow-pill: 3px 3px 14px rgba(0, 0, 0, .55);
+}
+
+:root[data-theme="dark"] body {
+    color: #e4e4e7;
+}
+
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4,
+:root[data-theme="dark"] .display,
+:root[data-theme="dark"] .page-title,
+:root[data-theme="dark"] .section-title,
+:root[data-theme="dark"] .lesson-heading,
+:root[data-theme="dark"] .footer-wordmark {
+    color: #f8f8fa;
+}
+
+:root[data-theme="dark"] .prose,
+:root[data-theme="dark"] .page-lead,
+:root[data-theme="dark"] .principle p,
+:root[data-theme="dark"] .formula-card__note,
+:root[data-theme="dark"] .empty-state p:not(.eyebrow),
+:root[data-theme="dark"] .collection-empty p:not(.eyebrow),
+:root[data-theme="dark"] .hero-lead,
+:root[data-theme="dark"] .editorial-band__lead,
+:root[data-theme="dark"] .fact-card .prose {
+    color: #e4e4e7;
+}
+
+:root[data-theme="dark"] .formula-card__formula,
+:root[data-theme="dark"] .problem__answer,
+:root[data-theme="dark"] .object-card__formula,
+:root[data-theme="dark"] mjx-container {
+    color: #f8f8fa;
+}
+
+:root[data-theme="dark"] .site-header {
+    background: rgba(14, 14, 16, .96);
+    border-bottom-color: var(--hair);
+    color: #f8f8fa;
+}
+
+:root[data-theme="dark"] .home-page .site-header {
+    background: linear-gradient(180deg, rgba(0, 0, 0, .74) 0%, rgba(0, 0, 0, 0) 100%);
+    border-bottom-color: transparent;
+    color: #f8f8fa;
+}
+
+:root[data-theme="dark"] .home-page .site-header.is-solid {
+    background: rgba(14, 14, 16, .94);
+    border-bottom-color: var(--hair);
+}
+
+:root[data-theme="dark"] .logo i {
+    background: var(--tokyo);
+}
+
+:root[data-theme="dark"] .site-footer {
+    color: #f8f8fa;
+}
+
+:root[data-theme="dark"] .footer-pill:hover {
+    background: #f8f8fa;
+    color: #101014;
+}
+
+:root[data-theme="dark"] .footer-top-link:hover {
+    color: #f8f8fa;
+}
+
+:root[data-theme="dark"] .footer-links a:hover {
+    color: #e3d9c6;
+}
+
+:root[data-theme="dark"] .hero-meta,
+:root[data-theme="dark"] .hero-scroll {
+    color: #a1a1aa;
+}
+
+:root[data-theme="dark"] .hero-scroll__line::after {
+    background: #f8f8fa;
+}
+
+:root[data-theme="dark"] .underlined-link--light {
+    color: #f8f8fa;
+}
+
+:root[data-theme="dark"] .film-pill {
+    background: #f8f8fa;
+    color: #101014;
+}
+
+:root[data-theme="dark"] .film-pill:hover {
+    background: #d9d1c4;
+    color: #101014;
+}
+
+:root[data-theme="dark"] .editorial-band {
+    background: #1b2747;
+}
+
+:root[data-theme="dark"] .editorial-band__text {
+    color: #f8f8fa;
+}
+
+:root[data-theme="dark"] .editorial-band__formula {
+    color: #e3d9c6;
+}
+
+:root[data-theme="dark"] .editorial-band__caption {
+    color: #a1a1aa;
+}
+
+:root[data-theme="dark"] .object-card__object::after {
+    border-color: rgba(248, 248, 250, .14);
+}
+
+:root[data-theme="dark"] .object-card__index,
+:root[data-theme="dark"] .object-card__category,
+:root[data-theme="dark"] .object-card__cta,
+:root[data-theme="dark"] .results-meta,
+:root[data-theme="dark"] .breadcrumbs,
+:root[data-theme="dark"] .breadcrumbs a,
+:root[data-theme="dark"] .section-label,
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .example-card__index,
+:root[data-theme="dark"] .problem__index,
+:root[data-theme="dark"] .problem__answer span,
+:root[data-theme="dark"] .meta-list dt,
+:root[data-theme="dark"] .principle__index,
+:root[data-theme="dark"] .category-tile__caption,
+:root[data-theme="dark"] .footer-note,
+:root[data-theme="dark"] .footer-top-link,
+:root[data-theme="dark"] .footer-bottom {
+    color: #a1a1aa;
+}
+
+:root[data-theme="dark"] .eyebrow--frost {
+    color: #e4e4e7;
+}
+
+:root[data-theme="dark"] .breadcrumbs a:hover,
+:root[data-theme="dark"] .object-card:hover .object-card__cta {
+    color: #f8f8fa;
+}
