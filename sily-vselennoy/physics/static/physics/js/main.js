@@ -64,11 +64,17 @@
         }
 
         function observeScene() {
+            const sceneDocument = frame.contentDocument;
+
+            if (!sceneDocument || !sceneDocument.documentElement) {
+                return;
+            }
+
             resizeScene();
 
-            if (!observer && "ResizeObserver" in window && frame.contentDocument) {
+            if (!observer && "ResizeObserver" in window) {
                 observer = new ResizeObserver(resizeScene);
-                observer.observe(frame.contentDocument.documentElement);
+                observer.observe(sceneDocument.documentElement);
             }
         }
 

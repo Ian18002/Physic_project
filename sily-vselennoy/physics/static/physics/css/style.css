@@ -2075,73 +2075,86 @@ body.home-page .editorial-band {
 
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --graphite: #f8f8fa;
-    --paper: #0e0e10;
-    --plinth: #17171a;
-    --stage: #000000;
-    --footer: #050506;
+    background: #141416;
+    --graphite: #ffffff;
+    --paper: #141416;
+    --plinth: #1c1c1f;
+    --stage: #141416;
+    --footer: #141416;
     --tokyo: #8fa8ff;
-    --linen: #3a332b;
+    --linen: #1c1c1f;
     --quiet: #a1a1aa;
     --ash: #a1a1aa;
-    --mist: #1b1b1f;
-    --frost: #e4e4e7;
-    --slate: #e4e4e7;
+    --mist: #1c1c1f;
+    --frost: #a1a1aa;
+    --slate: #e8e8ec;
     --silver: #6a6a73;
     --hair: #2a2a30;
-    --warm-line: #44403a;
+    --warm-line: #3a3a40;
     --shadow-pill: 3px 3px 14px rgba(0, 0, 0, .55);
 }
 
 :root[data-theme="dark"] body {
-    color: #e4e4e7;
+    background: #141416;
+    color: #e8e8ec;
+}
+
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] li,
+:root[data-theme="dark"] dd {
+    color: #e8e8ec;
 }
 
 :root[data-theme="dark"] h1,
 :root[data-theme="dark"] h2,
 :root[data-theme="dark"] h3,
 :root[data-theme="dark"] h4,
+:root[data-theme="dark"] h5,
+:root[data-theme="dark"] h6,
+:root[data-theme="dark"] strong,
 :root[data-theme="dark"] .display,
 :root[data-theme="dark"] .page-title,
 :root[data-theme="dark"] .section-title,
 :root[data-theme="dark"] .lesson-heading,
 :root[data-theme="dark"] .footer-wordmark {
-    color: #f8f8fa;
+    color: #ffffff;
 }
 
 :root[data-theme="dark"] .prose,
 :root[data-theme="dark"] .page-lead,
+:root[data-theme="dark"] .hero-lead,
+:root[data-theme="dark"] .editorial-band__lead,
+:root[data-theme="dark"] .editorial-band__text,
 :root[data-theme="dark"] .principle p,
 :root[data-theme="dark"] .formula-card__note,
 :root[data-theme="dark"] .empty-state p:not(.eyebrow),
 :root[data-theme="dark"] .collection-empty p:not(.eyebrow),
-:root[data-theme="dark"] .hero-lead,
-:root[data-theme="dark"] .editorial-band__lead,
 :root[data-theme="dark"] .fact-card .prose {
-    color: #e4e4e7;
+    color: #e8e8ec;
 }
 
 :root[data-theme="dark"] .formula-card__formula,
 :root[data-theme="dark"] .problem__answer,
 :root[data-theme="dark"] .object-card__formula,
+:root[data-theme="dark"] .editorial-band__formula,
 :root[data-theme="dark"] mjx-container {
-    color: #f8f8fa;
+    color: #ffffff;
 }
 
 :root[data-theme="dark"] .site-header {
-    background: rgba(14, 14, 16, .96);
+    background: rgba(20, 20, 22, .96);
     border-bottom-color: var(--hair);
-    color: #f8f8fa;
+    color: #ffffff;
 }
 
 :root[data-theme="dark"] .home-page .site-header {
-    background: linear-gradient(180deg, rgba(0, 0, 0, .74) 0%, rgba(0, 0, 0, 0) 100%);
+    background: linear-gradient(180deg, rgba(20, 20, 22, .82) 0%, rgba(20, 20, 22, 0) 100%);
     border-bottom-color: transparent;
-    color: #f8f8fa;
+    color: #ffffff;
 }
 
 :root[data-theme="dark"] .home-page .site-header.is-solid {
-    background: rgba(14, 14, 16, .94);
+    background: rgba(20, 20, 22, .96);
     border-bottom-color: var(--hair);
 }
 
@@ -2149,21 +2162,28 @@ body.home-page .editorial-band {
     background: var(--tokyo);
 }
 
+:root[data-theme="dark"] .skip-link {
+    background: #1c1c1f;
+    color: #ffffff;
+}
+
 :root[data-theme="dark"] .site-footer {
-    color: #f8f8fa;
+    background: #141416;
+    color: #ffffff;
 }
 
 :root[data-theme="dark"] .footer-pill:hover {
-    background: #f8f8fa;
-    color: #101014;
+    background: #1c1c1f;
+    border-color: #ffffff;
+    color: #ffffff;
 }
 
 :root[data-theme="dark"] .footer-top-link:hover {
-    color: #f8f8fa;
+    color: #ffffff;
 }
 
 :root[data-theme="dark"] .footer-links a:hover {
-    color: #e3d9c6;
+    color: #ffffff;
 }
 
 :root[data-theme="dark"] .hero-meta,
@@ -2172,33 +2192,41 @@ body.home-page .editorial-band {
 }
 
 :root[data-theme="dark"] .hero-scroll__line::after {
-    background: #f8f8fa;
+    background: #ffffff;
+}
+
+:root[data-theme="dark"] .home-hero {
+    background: #141416;
+    color: #e8e8ec;
 }
 
 :root[data-theme="dark"] .underlined-link--light {
-    color: #f8f8fa;
+    color: #ffffff;
 }
 
 :root[data-theme="dark"] .film-pill {
-    background: #f8f8fa;
-    color: #101014;
+    background: #1c1c1f;
+    border: 1px solid rgba(255, 255, 255, .24);
+    color: #ffffff;
 }
 
 :root[data-theme="dark"] .film-pill:hover {
-    background: #d9d1c4;
-    color: #101014;
+    background: #2a2a30;
+    color: #ffffff;
 }
 
 :root[data-theme="dark"] .editorial-band {
-    background: #1b2747;
+    background: #1c1c1f;
 }
 
-:root[data-theme="dark"] .editorial-band__text {
-    color: #f8f8fa;
+:root[data-theme="dark"] .editorial-band__media {
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, .06), transparent 50%),
+        #1c1c1f;
 }
 
-:root[data-theme="dark"] .editorial-band__formula {
-    color: #e3d9c6;
+:root[data-theme="dark"] .editorial-band__ring {
+    border-color: rgba(255, 255, 255, .18);
 }
 
 :root[data-theme="dark"] .editorial-band__caption {
@@ -2206,7 +2234,7 @@ body.home-page .editorial-band {
 }
 
 :root[data-theme="dark"] .object-card__object::after {
-    border-color: rgba(248, 248, 250, .14);
+    border-color: rgba(255, 255, 255, .14);
 }
 
 :root[data-theme="dark"] .object-card__index,
@@ -2217,6 +2245,7 @@ body.home-page .editorial-band {
 :root[data-theme="dark"] .breadcrumbs a,
 :root[data-theme="dark"] .section-label,
 :root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .eyebrow--frost,
 :root[data-theme="dark"] .example-card__index,
 :root[data-theme="dark"] .problem__index,
 :root[data-theme="dark"] .problem__answer span,
@@ -2229,11 +2258,48 @@ body.home-page .editorial-band {
     color: #a1a1aa;
 }
 
-:root[data-theme="dark"] .eyebrow--frost {
-    color: #e4e4e7;
-}
-
 :root[data-theme="dark"] .breadcrumbs a:hover,
 :root[data-theme="dark"] .object-card:hover .object-card__cta {
-    color: #f8f8fa;
+    color: #ffffff;
+}
+
+:root[data-theme="dark"] .meta-card {
+    background: #1c1c1f;
+    border-color: var(--hair);
+}
+
+:root[data-theme="dark"] .search-field input {
+    background: #1c1c1f;
+    border-color: #3a3a40;
+    color: #ffffff;
+}
+
+:root[data-theme="dark"] .search-field input::placeholder {
+    color: #a1a1aa;
+}
+
+:root[data-theme="dark"] .filter-pill.is-active {
+    background: #1c1c1f;
+    box-shadow: inset 0 0 0 1px #a1a1aa;
+}
+
+:root[data-theme="dark"] .problem__details[open] .problem__toggle {
+    background: #1c1c1f;
+    box-shadow: inset 0 0 0 1px #a1a1aa;
+}
+
+:root[data-theme="dark"] .solid-button {
+    background: #1c1c1f;
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24);
+}
+
+:root[data-theme="dark"] .solid-button:hover {
+    background: #2a2a30;
+    color: #ffffff;
+}
+
+:root[data-theme="dark"] ::selection {
+    background: #3a3a40;
+    color: #ffffff;
 }
