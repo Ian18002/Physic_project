@@ -108,6 +108,49 @@ class Example(models.Model):
         ordering = ["order", "title"]
 
 
+class ForceIllustration(models.Model):
+    """Изображение, прикреплённое к разделу материала."""
+
+    class Section(models.TextChoices):
+        DEFINITION = "definition", "В блоке определения и теории"
+        FORMULA = "formula", "В блоке формулы и параметров"
+        EXAMPLES = "examples", "В блоке примеров"
+        TASK = "task", "В блоке задачи и решения"
+
+    force = models.ForeignKey(
+        Force,
+        on_delete=models.CASCADE,
+        related_name="illustrations",
+        verbose_name="Сила",
+    )
+    section = models.CharField(
+        "Раздел",
+        max_length=20,
+        choices=Section.choices,
+        default=Section.DEFINITION,
+    )
+    image = models.ImageField(
+        "Изображение",
+        upload_to="forces/illustrations/",
+    )
+    caption = models.CharField(
+        "Поясняющая подпись",
+        max_length=255,
+        blank=True,
+    )
+    order = models.PositiveIntegerField("Порядок", default=0)
+
+    def __str__(self):
+        if self.caption:
+            return self.caption
+        return f"Иллюстрация ({self.get_section_display()})"
+
+    class Meta:
+        verbose_name = "Иллюстрация"
+        verbose_name_plural = "Иллюстрации"
+        ordering = ["section", "order", "id"]
+
+
 class Problem(models.Model):
     """Задача с условием, решением и ответом."""
 

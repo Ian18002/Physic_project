@@ -1,6 +1,6 @@
 from django.shortcuts import get_object_or_404, render
 
-from .models import Category, Force
+from .models import Category, Force, ForceIllustration
 
 
 def home(request):
@@ -47,11 +47,22 @@ def catalog(request):
 
 def force_detail(request, slug):
     force = get_object_or_404(
-        Force.objects.select_related("category"),
+        Force.objects.select_related("category").prefetch_related(
+            "examples",
+            "problems",
+            "illustrations",
+        ),
         slug=slug,
     )
     examples = force.examples.all()
     problems = force.problems.all()
+    illustrations_by_section = {
+        section: []
+        for section, _ in ForceIllustration.Section.choices
+    }
+    for illustration in force.illustrations.all():
+        illustrations_by_section[illustration.section].append(illustration)
+
     return render(
         request,
         "physics/detail.html",
@@ -59,5 +70,6 @@ def force_detail(request, slug):
             "force": force,
             "examples": examples,
             "problems": problems,
+            "illustrations_by_section": illustrations_by_section,
         },
     )

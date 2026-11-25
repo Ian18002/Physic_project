@@ -28,6 +28,7 @@
                     {% if force.explanation %}
                     <div class="prose">{{ force.explanation|latex|linebreaks }}</div>
                     {% endif %}
+                    {% include "physics/includes/illustrations.html" with illustrations=illustrations_by_section.definition %}
                 </section>
 
                 {% if force.interactive_code and force.scene_position == "after_definition" %}
@@ -42,7 +43,7 @@
                 </section>
                 {% endif %}
 
-                {% if examples %}
+                {% if examples or illustrations_by_section.examples %}
                 <section class="lesson-section" data-reveal>
                     <p class="section-label">Примеры</p>
                     <h2 class="display lesson-heading">Из реальной жизни</h2>
@@ -55,10 +56,11 @@
                         </article>
                         {% endfor %}
                     </div>
+                    {% include "physics/includes/illustrations.html" with illustrations=illustrations_by_section.examples %}
                 </section>
                 {% endif %}
 
-                {% if problems %}
+                {% if problems or illustrations_by_section.task %}
                 <section class="lesson-section" data-reveal>
                     <p class="section-label">Практика</p>
                     <h2 class="display lesson-heading">Задачи с решениями</h2>
@@ -91,6 +93,7 @@
                         </article>
                         {% endfor %}
                     </div>
+                    {% include "physics/includes/illustrations.html" with illustrations=illustrations_by_section.task %}
                 </section>
                 {% endif %}
 
@@ -111,13 +114,14 @@
             </div>
 
             <aside class="lesson-aside" aria-label="Краткая информация">
-                {% if force.formula %}
+                {% if force.formula or illustrations_by_section.formula %}
                 <div class="formula-card" data-reveal>
                     <p class="eyebrow">Формула</p>
                     <p class="formula-card__formula">{{ force.formula|latex }}</p>
                     {% if force.formula_explanation %}
                     <div class="formula-card__note">{{ force.formula_explanation|latex|linebreaks }}</div>
                     {% endif %}
+                    {% include "physics/includes/illustrations.html" with illustrations=illustrations_by_section.formula %}
                 </div>
                 {% endif %}
 

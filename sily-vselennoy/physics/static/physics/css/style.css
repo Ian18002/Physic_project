@@ -1433,6 +1433,50 @@ body.home-page .editorial-band {
     margin-top: 10px;
 }
 
+.illustration-gallery {
+    display: grid;
+    gap: 18px;
+    width: 100%;
+    max-width: 680px;
+    margin: 28px auto;
+}
+
+.force-illustration {
+    padding: 10px;
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    background: var(--plinth);
+}
+
+.force-illustration__image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 460px;
+    margin: 0 auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.force-illustration figcaption {
+    padding: 12px 6px 4px;
+    font-family: var(--font-caps);
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: .04em;
+    color: var(--quiet);
+    text-align: center;
+}
+
+.formula-card .illustration-gallery {
+    margin-top: 20px;
+}
+
+.formula-card .force-illustration {
+    background: var(--paper);
+}
+
 .interactive-scene {
     margin: 0 0 clamp(32px, 4vw, 52px);
     padding: clamp(18px, 2.5vw, 28px);

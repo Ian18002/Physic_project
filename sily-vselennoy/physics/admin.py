@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Example, Force, Problem
+from .models import Category, Example, Force, ForceIllustration, Problem
 
 
 class ExampleInline(admin.TabularInline):
@@ -11,6 +11,15 @@ class ExampleInline(admin.TabularInline):
 class ProblemInline(admin.StackedInline):
     model = Problem
     extra = 0
+
+
+class ForceIllustrationInline(admin.TabularInline):
+    model = ForceIllustration
+    extra = 1
+    fields = ("section", "image", "caption", "order")
+    ordering = ("section", "order")
+    verbose_name = "Иллюстрация"
+    verbose_name_plural = "Иллюстрации"
 
 
 @admin.register(Category)
@@ -62,7 +71,7 @@ class ForceAdmin(admin.ModelAdmin):
             },
         ),
     )
-    inlines = [ExampleInline, ProblemInline]
+    inlines = [ExampleInline, ProblemInline, ForceIllustrationInline]
 
 
 @admin.register(Example)

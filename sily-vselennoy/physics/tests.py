@@ -1,9 +1,18 @@
+import base64
+import shutil
+import tempfile
+
 from django.contrib.auth import get_user_model
-from django.test import SimpleTestCase, TestCase
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
-from .models import Category, Example, Force, Problem
+from .models import Category, Example, Force, ForceIllustration, Problem
 from .templatetags.latex import latex as latex_filter
+
+ONE_PIXEL_GIF = base64.b64decode(
+    "R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+)
 
 
 class PhysicsPagesTests(TestCase):
@@ -206,6 +215,113 @@ class PhysicsPagesTests(TestCase):
         self.assertNotIn("<style>body", html)
 
 
+class ForceIllustrationTests(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._media_root = tempfile.mkdtemp()
+        cls._media_override = override_settings(MEDIA_ROOT=cls._media_root)
+        cls._media_override.enable()
+        super().setUpClass()
+
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        cls._media_override.disable()
+        shutil.rmtree(cls._media_root, ignore_errors=True)
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.category = Category.objects.create(name="Механика")
+        cls.force = Force.objects.create(
+            category=cls.category,
+            title="Сила трения",
+            definition="Сила, возникающая при соприкосновении поверхностей.",
+            explanation="Она направлена против возможного движения.",
+            formula="F = μN",
+            formula_explanation="μ — коэффициент трения.",
+            applications="Торможение и ходьба.",
+            interesting_fact="Без трения не завязать узел.",
+            published=True,
+        )
+
+        def make_illustration(section, caption, order=0):
+            return ForceIllustration.objects.create(
+                force=cls.force,
+                section=section,
+                image=SimpleUploadedFile(
+                    f"{section}-{order}.gif",
+                    ONE_PIXEL_GIF,
+                    content_type="image/gif",
+                ),
+                caption=caption,
+                order=order,
+            )
+
+        make_illustration(
+            ForceIllustration.Section.DEFINITION,
+            "Схема определения",
+            order=2,
+        )
+        make_illustration(
+            ForceIllustration.Section.DEFINITION,
+            "Первая схема определения",
+            order=1,
+        )
+        make_illustration(
+            ForceIllustration.Section.FORMULA,
+            "Схема формулы",
+        )
+        make_illustration(
+            ForceIllustration.Section.EXAMPLES,
+            "Схема примера",
+        )
+        make_illustration(
+            ForceIllustration.Section.TASK,
+            "Схема задачи",
+        )
+
+    def test_illustrations_are_rendered_in_their_sections(self):
+        html = self.client.get(
+            reverse("physics:detail", args=[self.force.slug])
+        ).content.decode()
+
+        self.assertLess(
+            html.index("01 · Определение"),
+            html.index("Схема определения"),
+        )
+        self.assertLess(
+            html.index("Схема определения"),
+            html.index("02 · Применение"),
+        )
+        self.assertGreater(html.index("Схема формулы"), html.index("F = μN"))
+        self.assertLess(html.index("Схема формулы"), html.index("meta-card"))
+        self.assertGreater(html.index("Схема примера"), html.index("Из реальной жизни"))
+        self.assertGreater(html.index("Схема задачи"), html.index("Задачи с решениями"))
+        self.assertLess(html.index("Схема задачи"), html.index("Интересный факт"))
+
+    def test_illustrations_use_order_and_lazy_loading(self):
+        html = self.client.get(
+            reverse("physics:detail", args=[self.force.slug])
+        ).content.decode()
+
+        self.assertLess(
+            html.index("Первая схема определения"),
+            html.index("Схема определения"),
+        )
+        self.assertIn("/media/forces/illustrations/", html)
+        self.assertIn('loading="lazy"', html)
+        self.assertIn('decoding="async"', html)
+
+    def test_detail_without_illustrations_hides_gallery(self):
+        ForceIllustration.objects.filter(force=self.force).delete()
+
+        response = self.client.get(
+            reverse("physics:detail", args=[self.force.slug])
+        )
+
+        self.assertNotContains(response, "illustration-gallery")
+
+
 class ForceAdminTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -233,6 +349,20 @@ class ForceAdminTests(TestCase):
         self.assertContains(response, 'name="scene_position"')
         self.assertContains(response, "После определения")
         self.assertContains(response, "В конце страницы")
+
+    def test_force_change_form_has_illustration_inline(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get(
+            reverse("admin:physics_force_change", args=[self.force.pk])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="illustrations-0-section"')
+        self.assertContains(response, 'name="illustrations-0-image"')
+        self.assertContains(response, 'name="illustrations-0-caption"')
+        self.assertContains(response, 'name="illustrations-0-order"')
+        self.assertContains(response, "В блоке формулы и параметров")
 
 
 class LatexFilterTests(SimpleTestCase):

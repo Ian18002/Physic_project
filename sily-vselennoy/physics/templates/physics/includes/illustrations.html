@@ -1,0 +1,20 @@
+{% if illustrations %}
+<div class="illustration-gallery">
+    {% for illustration in illustrations %}
+    {% if illustration.image %}
+    <figure class="force-illustration">
+        <img
+            class="force-illustration__image"
+            src="{{ illustration.image.url }}"
+            alt="{{ illustration.caption|default:force.title }}"
+            loading="lazy"
+            decoding="async"
+        >
+        {% if illustration.caption %}
+        <figcaption>{{ illustration.caption }}</figcaption>
+        {% endif %}
+    </figure>
+    {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
